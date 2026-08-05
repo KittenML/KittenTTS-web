@@ -52,14 +52,14 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "npm run build:phonemizer && npm run build:ts && node scripts/copy-generated.cjs",
+    "build": "npm run build:ts && node scripts/copy-generated.cjs",
     "build:ts": "tsc -p tsconfig.json",
     "build:phonemizer": "node scripts/build-cephonemizer.cjs",
     "prepack": "npm run build",
     "prepublishOnly": "npm test",
     "publish:npm": "npm publish --access public",
     "test": "npm run build:test && node --test tests/*.test.cjs",
-    "build:test": "npm run build:phonemizer && tsc -p tsconfig.json && node scripts/copy-generated.cjs",
+    "build:test": "tsc -p tsconfig.json && node scripts/copy-generated.cjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "npm run typecheck",
     "example:html": "python3 -m http.server 5173 --directory examples/html",
